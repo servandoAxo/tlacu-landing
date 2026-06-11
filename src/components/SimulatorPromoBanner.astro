@@ -11,9 +11,9 @@ const PROMO_END   = new Date('2026-06-28T23:59:59-06:00');
 const now = new Date();
 const isActive = now >= PROMO_START && now <= PROMO_END;
 
-// Link al simulador en la plataforma — pasa por /examenes que es donde
-// vive el card del simulador y donde el usuario decide arrancarlo.
-const ctaUrl = 'https://platform.tlacu.mx/examenes';
+// Link al registro: el landing es público, los visitantes no están
+// logueados — los llevamos a crear cuenta y de ahí al simulador.
+const ctaUrl = 'https://app.tlacu.mx/autenticacion/registro';
 ---
 
 {isActive && (
