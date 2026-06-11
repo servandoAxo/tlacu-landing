@@ -1,0 +1,43 @@
+---
+// Promo Banner: Simulador del examen GRATIS por tiempo limitado.
+// Vigente del 10 al 28 de junio de 2026.
+//
+// El banner se auto-oculta cuando la promo termina — no hace falta
+// retirarlo manualmente del layout cuando expire. Cambiar las fechas
+// abajo si la promo se extiende.
+
+const PROMO_START = new Date('2026-06-10T00:00:00-06:00');
+const PROMO_END   = new Date('2026-06-28T23:59:59-06:00');
+const now = new Date();
+const isActive = now >= PROMO_START && now <= PROMO_END;
+
+// Link al simulador en la plataforma — pasa por /examenes que es donde
+// vive el card del simulador y donde el usuario decide arrancarlo.
+const ctaUrl = 'https://platform.tlacu.mx/examenes';
+---
+
+{isActive && (
+  <div class="bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 text-white py-2.5 px-4 text-center text-sm font-medium relative overflow-hidden">
+    {/* Sutil shine effect */}
+    <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full animate-[shine_3s_ease-in-out_infinite]" aria-hidden="true"></div>
+
+    <a href={ctaUrl} class="relative flex items-center justify-center gap-2 hover:opacity-95 transition-opacity flex-wrap">
+      <span class="text-base">🎯</span>
+      <span class="font-bold">Por tiempo limitado:</span>
+      <span class="hidden sm:inline">Simulador del examen</span>
+      <span class="font-black bg-white/20 px-2 py-0.5 rounded">GRATIS</span>
+      <span class="hidden md:inline opacity-90">— 32 preguntas reales, 5 intentos</span>
+      <span class="text-xs opacity-80 hidden lg:inline">· Hasta el 28 de junio</span>
+      <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+      </svg>
+    </a>
+  </div>
+)}
+
+<style>
+  @keyframes shine {
+    0% { transform: translateX(-100%); }
+    50%, 100% { transform: translateX(100%); }
+  }
+</style>
